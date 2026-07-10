@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gringotes - O Câmbio Bruxo</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hp-dark': '#0B0C10',
+                        'hp-card': '#1F2833',
+                        'hp-gold': '#D4AF37',
+                        'hp-silver': '#C0C0C0',
+                        'hp-bronze': '#CD7F32',
+                    },
+                    fontFamily: {
+                        'magical': ['"Cinzel Decorative"', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 15px rgba(212, 175, 55, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0C10;
+            background-image: radial-gradient(circle at 50% 0%, #1F2833 0%, #0B0C10 70%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        
+        /* Ocultar as setinhas chatas de campos de número no HTML */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        .glass-card {
+            background: rgba(31, 40, 51, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .input-field {
+            width: 100%;
+            background: rgba(11, 12, 16, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            color: white;
+            font-size: 1.125rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+        
+        .currency-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background: rgba(11, 12, 16, 0.4);
+            margin-bottom: 0.5rem;
+            border-left: 3px solid transparent;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex flex-col items-center">
+
+    <header class="text-center mb-10 w-full max-w-4xl pt-8">
+        <i class="fa-solid fa-building-columns text-hp-gold text-5xl mb-4"></i>
+        <h1 class="font-magical text-4xl md:text-5xl lg:text-6xl text-hp-gold font-bold tracking-wider mb-2 drop-shadow-lg">Gringotes</h1>
+        <p class="font-sans text-gray-400 text-lg">Sistema de Câmbio de Moedas Mágicas e Trouxas</p>
+    </header>
+
+    <main class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- COLUNA 1: Bruxo para Trouxa -->
+        <section class="glass-card rounded-2xl p-6 md:p-8 shadow-gold-glow">
+            <h2 class="font-magical text-2xl text-hp-gold mb-6 border-b border-hp-gold/30 pb-2">
+                <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Mundo Mágico para Trouxa
+            </h2>
+            
+            <div class="space-y-4 mb-8">
+                <!-- Galeões -->
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1 font-semibold">Galeões (Ouro)</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-coins text-hp-gold"></i>
+                        <input type="number" id="inputGaleoes" class="input-field" placeholder="0" min="0" oninput="converterBruxoParaTrouxa()">
+                    </div>
+                </div>
+                <!-- Sicles -->
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1 font-semibold">Sicles (Prata)</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-coins text-hp-silver"></i>
+                        <input type="number" id="inputSicles" class="input-field" placeholder="0" min="0" oninput="converterBruxoParaTrouxa()">
+                    </div>
+                </div>
+                <!-- Nuques -->
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1 font-semibold">Nuques (Bronze)</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-coins text-hp-bronze"></i>
+                        <input type="number" id="inputNuques" class="input-field" placeholder="0" min="0" oninput="converterBruxoParaTrouxa()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-3 font-semibold">Equivalência Trouxa</h3>
+                <div class="currency-row border-l-blue-500">
+                    <span class="flex items-center"><i class="fa-solid fa-brazilian-real-sign w-6 text-blue-400"></i> Real Brasileiro</span>
+                    <span id="resBRL" class="font-bold text-lg text-white">R$ 0,00</span>
+                </div>
+                <div class="currency-row border-l-green-500">
+                    <span class="flex items-center"><i class="fa-solid fa-dollar-sign w-6 text-green-400"></i> Dólar Americano</span>
+                    <span id="resUSD" class="font-bold text-lg text-white">US$ 0,00</span>
+                </div>
+                <div class="currency-row border-l-yellow-500">
+                    <span class="flex items-center"><i class="fa-solid fa-euro-sign w-6 text-yellow-400"></i> Euro</span>
+                    <span id="resEUR" class="font-bold text-lg text-white">€ 0,00</span>
+                </div>
+                <div class="currency-row border-l-purple-500">
+                    <span class="flex items-center"><i class="fa-solid fa-sterling-sign w-6 text-purple-400"></i> Libra Esterlina</span>
+                    <span id="resGBP" class="font-bold text-lg text-white">£ 0,00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLUNA 2: Trouxa para Bruxo -->
+        <section class="glass-card rounded-2xl p-6 md:p-8 shadow-gold-glow">
+            <h2 class="font-magical text-2xl text-hp-gold mb-6 border-b border-hp-gold/30 pb-2">
+                <i class="fa-solid fa-briefcase mr-2"></i>Trouxa para Mundo Mágico
+            </h2>
+            
+            <div class="space-y-4 mb-8">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1 font-semibold">Moeda de Origem</label>
+                    <select id="moedaTrouxa" class="input-field pl-3 cursor-pointer appearance-none" onchange="converterTrouxaParaBruxo()">
+                        <option value="BRL">Real Brasileiro (R$)</option>
+                        <option value="USD">Dólar Americano (US$)</option>
+                        <option value="EUR">Euro (€)</option>
+                        <option value="GBP">Libra Esterlina (£)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1 font-semibold">Valor</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <input type="number" id="inputValorTrouxa" class="input-field" placeholder="0.00" min="0" step="0.01" oninput="converterTrouxaParaBruxo()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-3 font-semibold">Cofre de Destino</h3>
+                
+                <div class="bg-hp-dark/80 rounded-xl p-6 border border-hp-gold/20 flex justify-center items-center flex-col text-center min-h-[220px]">
+                    <div class="flex items-end justify-center space-x-6 mb-4 w-full">
+                        
+                        <!-- Galeoes Display -->
+                        <div class="flex flex-col items-center">
+                            <span id="outGaleoes" class="font-magical text-4xl text-hp-gold mb-1 font-bold">0</span>
+                            <span class="text-xs uppercase text-gray-400 flex flex-col items-center">
+                                <i class="fa-solid fa-circle text-hp-gold mb-1 text-[8px]"></i> Galeões
+                            </span>
+                        </div>
+
+                        <!-- Sicles Display -->
+                        <div class="flex flex-col items-center">
+                            <span id="outSicles" class="font-magical text-3xl text-hp-silver mb-1 font-bold">0</span>
+                            <span class="text-xs uppercase text-gray-400 flex flex-col items-center">
+                                <i class="fa-solid fa-circle text-hp-silver mb-1 text-[8px]"></i> Sicles
+                            </span>
+                        </div>
+
+                        <!-- Nuques Display -->
+                        <div class="flex flex-col items-center">
+                            <span id="outNuques" class="font-magical text-2xl text-hp-bronze mb-1 font-bold">0</span>
+                            <span class="text-xs uppercase text-gray-400 flex flex-col items-center">
+                                <i class="fa-solid fa-circle text-hp-bronze mb-1 text-[8px]"></i> Nuques
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4 italic" id="textoConversaoTrouxa">Insira um valor para ver a conversão em moedas mágicas.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 w-full max-w-5xl text-center glass-card rounded-xl p-4">
+        <p class="text-gray-400 text-sm">
+            <strong class="text-hp-gold">Cotação Base:</strong> 1 Galeão = 17 Sicles = 493 Nuques = £5,00 (Libras).<br>
+            As taxas fiduciárias (Real, Dólar, Euro) são estimativas calculadas sobre o valor base da Libra Esterlina.
+        </p>
+    </footer>
+
+    <script>
+        // Regras do Mundo Bruxo
+        const SICLES_POR_GALEAO = 17;
+        const NUQUES_POR_SICLE = 29;
+        const NUQUES_POR_GALEAO = SICLES_POR_GALEAO * NUQUES_POR_SICLE; // 493
+
+        // Cotação Base (Canon: 1 Galeão = 5 Libras)
+        const VALOR_GALEAO_GBP = 5.00;
+
+        // Cotações estimadas do mundo trouxa (Baseadas na Libra - GBP)
+        // Valores simulados aproximados para a conversão:
+        const TAXAS_PARA_GBP = {
+            GBP: 1.00,   // £1 = £1
+            USD: 1.28,   // £1 ≈ $1.28
+            EUR: 1.17,   // £1 ≈ €1.17
+            BRL: 7.15    // £1 ≈ R$ 7.15 (Atualizado para dar ~ R$35,75 por Galeão)
+        };
+
+        // Formatador de Moedas
+        const formatador = {
+            BRL: new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }),
+            USD: new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }),
+            EUR: new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }),
+            GBP: new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' })
+        };
+
+        // Função 1: Bruxo ➔ Trouxa
+        function converterBruxoParaTrouxa() {
+            const g = parseInt(document.getElementById('inputGaleoes').value) || 0;
+            const s = parseInt(document.getElementById('inputSicles').value) || 0;
+            const n = parseInt(document.getElementById('inputNuques').value) || 0;
+
+            // Transforma tudo para Galeões em casas decimais
+            const totalGaleoes = g + (s / SICLES_POR_GALEAO) + (n / NUQUES_POR_GALEAO);
+
+            // Calcula o valor em Libras (£)
+            const valorEmLibras = totalGaleoes * VALOR_GALEAO_GBP;
+
+            // Calcula as outras moedas
+            document.getElementById('resGBP').innerText = formatador.GBP.format(valorEmLibras);
+            document.getElementById('resBRL').innerText = formatador.BRL.format(valorEmLibras * TAXAS_PARA_GBP.BRL);
+            document.getElementById('resUSD').innerText = formatador.USD.format(valorEmLibras * TAXAS_PARA_GBP.USD);
+            document.getElementById('resEUR').innerText = formatador.EUR.format(valorEmLibras * TAXAS_PARA_GBP.EUR);
+        }
+
+        // Função 2: Trouxa ➔ Bruxo
+        function converterTrouxaParaBruxo() {
+            const valor = parseFloat(document.getElementById('inputValorTrouxa').value);
+            const moeda = document.getElementById('moedaTrouxa').value;
+            
+            const textoStatus = document.getElementById('textoConversaoTrouxa');
+            
+            if (isNaN(valor) || valor <= 0) {
+                document.getElementById('outGaleoes').innerText = "0";
+                document.getElementById('outSicles').innerText = "0";
+                document.getElementById('outNuques').innerText = "0";
+                textoStatus.innerText = "Insira um valor para ver a conversão em moedas mágicas.";
+                return;
+            }
+
+            // Converter o valor inserido para Libras (£) primeiro
+            const valorEmLibras = valor / TAXAS_PARA_GBP[moeda];
+
+            // Quantos Galeões Totais (em decimal) isso compra?
+            const totalGaleoes = valorEmLibras / VALOR_GALEAO_GBP;
+
+            // Extrair a parte inteira para Galeões
+            const galeoes = Math.floor(totalGaleoes);
+            
+            // O que sobrou (parte fracionada), convertemos para Sicles
+            const fracaoGaleoes = totalGaleoes - galeoes;
+            const totalSicles = fracaoGaleoes * SICLES_POR_GALEAO;
+            
+            // Extrair a parte inteira para Sicles
+            const sicles = Math.floor(totalSicles);
+
+            // O que sobrou dos Sicles, convertemos para Nuques e arredondamos
+            const fracaoSicles = totalSicles - sicles;
+            const nuques = Math.round(fracaoSicles * NUQUES_POR_SICLE);
+
+            // Lidar com arredondamento extremo (ex: 28.9 Nuques arredonda pra 29, que é 1 Sicle)
+            let finalNuques = nuques;
+            let finalSicles = sicles;
+            let finalGaleoes = galeoes;
+
+            if (finalNuques >= NUQUES_POR_SICLE) {
+                finalNuques -= NUQUES_POR_SICLE;
+                finalSicles += 1;
+            }
+            if (finalSicles >= SICLES_POR_GALEAO) {
+                finalSicles -= SICLES_POR_GALEAO;
+                finalGaleoes += 1;
+            }
+
+            // Exibir valores
+            document.getElementById('outGaleoes').innerText = finalGaleoes;
+            document.getElementById('outSicles').innerText = finalSicles;
+            document.getElementById('outNuques').innerText = finalNuques;
+            
+            textoStatus.innerHTML = `O equivalente a <strong>${formatador[moeda].format(valor)}</strong>.`;
+        }
+
+        // Inicializa com zeros formatados
+        window.onload = () => {
+            converterBruxoParaTrouxa();
+        };
+    </script>
+    <h1 class="text-center text-gray-500 text-sm mt-8">
+        &copy; 2026 Gringotes - Sistema de Câmbio Bruxo. Todos os direitos reservados by Aila Company Solutions.</h1>
+    
+        <h2>Suporte</h2>
+        <p>Para suporte ou dúvidas, entre em contato com o administrador do sistema.</p>
+        <a href="mailto:ailacompanysolutions@proton.me">Contato</a>
+</body>
+</html>
